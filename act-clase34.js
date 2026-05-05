@@ -56,3 +56,58 @@ function promedioPrecio(array) {
 
 let totalPromedio = promedioPrecio(productos)
 console.log(totalPromedio)
+
+
+
+// Actividad 7 — Carrito básico
+
+let carrito = [
+ { producto: "Notebook", precio: 1000, cantidad: 1 },
+ { producto: "Mouse", precio: 50, cantidad: 2 }
+];
+
+function mostrarProductos(array){ // mostrar producto
+    for(let productos of array){
+        console.log(productos)
+    }
+}
+mostrarProductos(carrito);
+
+function mostrarCantidad(array){ // mostrar cantidad
+    for(let productos of array){
+        console.log(productos.cantidad)
+    }
+}
+mostrarCantidad(carrito);
+
+function totalPorProducto(array) { // total por producto
+    for(let productos of array){        
+        let subtotal = productos.precio * productos.cantidad;
+        console.log(`El total del producto ${productos.producto} es: ${subtotal}`)
+    }
+}
+totalPorProducto(carrito);
+
+// Actividad 8 — Total del carrito
+
+function totalProductos(array){ 
+    let suma = 0
+    for(let productos of array){ 
+        suma += productos.precio * productos.cantidad;
+    }
+    return suma;
+}
+let totalcarrito = totalProductos(carrito)
+console.log(`El total de los productos es ${totalcarrito}`)
+
+// Actividad 9 — Productos con descuento
+
+function importeMayor(array) {
+    for(let productos of array){
+        let total = productos.precio * productos.cantidad;
+        if(total > 100){
+          console.log(`El producto ${productos.producto} es mayor a € 100 `)  
+        }
+    }        
+}
+importeMayor(carrito)
